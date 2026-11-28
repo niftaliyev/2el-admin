@@ -10,6 +10,7 @@ function CompanySettingsPageContent() {
     companyName: '',
     address: '',
     voen: '',
+    contactPhone: '',
     email: ''
   });
   const [isLoading, setIsLoading] = useState(true);
@@ -17,7 +18,17 @@ function CompanySettingsPageContent() {
 
   useEffect(() => {
     adminService.getCompanySettings()
-      .then(data => setSettings(data))
+      .then(data => {
+        if (data) {
+          setSettings({
+            companyName: data.companyName ?? data.CompanyName ?? '',
+            address: data.address ?? data.Address ?? '',
+            voen: data.voen ?? data.VOEN ?? '',
+            contactPhone: data.contactPhone ?? data.ContactPhone ?? '',
+            email: data.email ?? data.Email ?? ''
+          });
+        }
+      })
       .catch(() => toast.error('Məlumatları yükləmək mümkün olmadı'))
       .finally(() => setIsLoading(false));
   }, []);
@@ -77,15 +88,27 @@ function CompanySettingsPageContent() {
             />
           </div>
 
+          <div>
+            <label className={labelClass}>VÖEN</label>
+            <input
+              type="text"
+              value={settings.voen}
+              onChange={e => setSettings({ ...settings, voen: e.target.value })}
+              className={inputClass}
+              placeholder="1234567890"
+              required
+            />
+          </div>
+
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className={labelClass}>VÖEN</label>
+              <label className={labelClass}>Əlaqə Nömrəsi</label>
               <input
                 type="text"
-                value={settings.voen}
-                onChange={e => setSettings({ ...settings, voen: e.target.value })}
+                value={settings.contactPhone}
+                onChange={e => setSettings({ ...settings, contactPhone: e.target.value })}
                 className={inputClass}
-                placeholder="1234567890"
+                placeholder="(012) 345-67-89"
                 required
               />
             </div>
